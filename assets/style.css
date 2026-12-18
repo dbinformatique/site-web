@@ -542,3 +542,35 @@ kbd{display:inline-block;padding:0 8px;border:1px solid #C9CFEA;border-bottom-wi
 .carte .pour span{font-weight:800;color:var(--indigo)}
 .note-realisations{margin-top:26px;text-align:center;color:var(--gris)}
 .cta-realisations{margin-top:16px;text-align:center}
+/* Nos réalisations par domaine : volets ouvrir / fermer (décembre 2026) */
+.domaines{display:grid;gap:14px}
+.domaine{background:#fff;border:1px solid var(--ligne);border-radius:var(--r);box-shadow:var(--ombre);transition:border-color .15s, box-shadow .15s}
+.domaine[open]{border-color:#C9CFF0;box-shadow:var(--ombre-f)}
+.domaine>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:18px;padding:20px 24px;border-radius:var(--r)}
+.domaine>summary::-webkit-details-marker{display:none}
+.domaine .ico{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:14px;background:var(--pale);color:var(--indigo)}
+.domaine .ico svg{width:24px;height:24px}
+.dom-texte{flex:1;min-width:0}
+.dom-titre{margin:0}
+.dom-sous{display:block;margin-top:3px;color:var(--gris);font-size:15px;line-height:1.45}
+.dom-sous b{color:var(--indigo);font-weight:700}
+.bascule{flex:0 0 auto;position:relative;width:40px;height:40px;border-radius:50%;background:var(--pale);transition:background .15s, transform .2s ease}
+.bascule::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-7px 0 0 -5px;border-right:2.2px solid var(--indigo);border-bottom:2.2px solid var(--indigo);transform:rotate(45deg)}
+.domaine>summary:hover .bascule{background:#DDE1F7}
+.domaine[open] .bascule{background:var(--indigo);transform:rotate(180deg)}
+.domaine[open] .bascule::after{border-color:#fff}
+.domaine[open]>summary:hover .bascule{background:var(--indigo-f)}
+.domaine>summary:hover .dom-titre{color:var(--indigo)}
+.dom-corps{margin:0 24px;padding:22px 0 26px;border-top:1px solid var(--ligne)}
+.dom-corps .carte{background:var(--pale-2);box-shadow:none;padding:22px 22px}
+.dom-corps .carte:hover{transform:none;box-shadow:none}
+.dom-corps .carte h4{font-size:17.5px;margin-bottom:8px}
+.dom-corps .note-realisations{margin-top:18px;text-align:left;font-size:15px}
+@media (max-width:560px){
+  .domaine>summary{gap:12px;padding:16px}
+  .domaine .ico{width:40px;height:40px;border-radius:12px}
+  .domaine .ico svg{width:20px;height:20px}
+  .bascule{width:36px;height:36px}
+  .dom-corps{margin:0 16px;padding-bottom:18px}
+}
+@media (max-width:420px){.domaine .ico{display:none}}
